@@ -1,5 +1,6 @@
 'use client';
 
+import Link from 'next/link';
 import { useEffect, useMemo, useState } from 'react';
 import { useFormStatus } from 'react-dom';
 import {
@@ -268,6 +269,8 @@ export default function ProductEditForm({
           </p>
 
           <div className="flex flex-wrap gap-2 pt-1">
+            <Link href={`/admin/comunidad?tab=insumos&producto=${product.id}`} className="rounded-xl border px-4 py-2">Materiales e insumos</Link>
+            <Link href={`/admin/comunidad?tab=ofertas&producto=${product.id}`} className="rounded-xl border px-4 py-2">Ofrecer como insumo</Link>
             <button
               type="button"
               onClick={() => setOpen((v) => !v)}

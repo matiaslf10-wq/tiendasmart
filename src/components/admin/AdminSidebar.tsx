@@ -10,7 +10,8 @@ type AdminSidebarProps = {
     | 'productos'
     | 'categorias'
     | 'pedidos'
-    | 'analytics';
+    | 'analytics'
+    | 'comunidad';
   pendingOrdersCount?: number;
 };
 
@@ -93,6 +94,11 @@ export default function AdminSidebar({
               </span>
             ) : null}
           </div>
+        </Link>
+
+        <Link href="/admin/comunidad" className={itemClass(current === 'comunidad')}>
+          <span className="text-lg" aria-hidden="true">🤝</span>
+          <div><div className="text-sm font-semibold">Comunidad</div><div className="text-xs opacity-80">Insumos y proveedores</div></div>
         </Link>
 
         {canSeeAnalytics ? (

@@ -8,7 +8,7 @@ type AdminShellProps = {
   storeName: string;
   storeSlug: string;
   plan: Plan;
-  current?: 'panel' | 'productos' | 'categorias' | 'pedidos' | 'analytics';
+  current?: 'panel' | 'productos' | 'categorias' | 'pedidos' | 'analytics' | 'comunidad';
   pendingOrdersCount?: number;
   children: React.ReactNode;
 };

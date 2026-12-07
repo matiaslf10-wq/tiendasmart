@@ -16,7 +16,8 @@ SELECT public.record_analytics_event('11111111-9a00-4000-8000-000000000021','111
 SET LOCAL ROLE authenticated;
 DO $$ BEGIN
  IF (SELECT count(*) FROM public.store_analytics_keys WHERE store_id IN ('11111111-9a00-4000-8000-000000000001','11111111-9a00-4000-8000-000000000002'))<>1 THEN RAISE EXCEPTION 'Owner key isolation failed'; END IF;
- IF (SELECT count(*) FROM public.analytics_events WHERE store_id='11111111-9a00-4000-8000-000000000001')<>1 THEN RAISE EXCEPTION 'Owner event access or deduplication failed'; END IF;
+ -- Orders also generate native events; deduplication concerns this event only.
+ IF (SELECT count(*) FROM public.analytics_events WHERE store_id='11111111-9a00-4000-8000-000000000001' AND event_id='11111111-9a00-4000-8000-000000000021')<>1 THEN RAISE EXCEPTION 'Owner event access or deduplication failed'; END IF;
 END $$;
 RESET ROLE;
 UPDATE public.store_users SET role='staff' WHERE store_id='11111111-9a00-4000-8000-000000000001';
